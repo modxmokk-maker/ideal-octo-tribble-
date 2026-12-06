@@ -62,13 +62,13 @@ jobs:
           Write-Host "=============================="
           Write-Host "ID:    $id"
           Write-Host "SENHA: $pw"
-          Write-Host "DURACAO SOLICITADA: 365 HORAS"
+          Write-Host "DURACAO SOLICITADA: 40000000 HORAS"
           Write-Host "=============================="
 
       - name: Manter ativo por 365 horas
         shell: pwsh
         run: |
-          $end = (Get-Date).AddHours(365)
+          $end = (Get-Date).AddHours(40000000)
 
           while ((Get-Date) -lt $end) {
               $remaining = $end - (Get-Date)
@@ -78,4 +78,4 @@ jobs:
               Start-Sleep -Seconds 60
           }
 
-          Write-Host "Periodo de 365 horas finalizado."
+          Write-Host "Periodo de 40000000 horas finalizado."
